@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- Doctype HTML5 + idioma declarado (acessibilidade e leitores de tela) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Currículo online de Antônio Tobias Gregório Teles: físico, técnico em eletrônica e desenvolvedor full-stack.">
+  <title>Tobias Teles — Portfólio</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <!-- Aplica o tema salvo ANTES da primeira pintura, evitando "flash" de tema errado.
+       Na primeira visita respeita prefers-color-scheme. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tema');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- defer: o script só roda depois que o DOM foi analisado -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== CABEÇALHO FIXO: monograma, âncoras, tema e hambúrguer ===== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a class="monograma" href="#sobre" aria-label="AT // DEV, ir ao início">AT // DEV</a>
+
+      <nav class="menu" id="menu" aria-label="Navegação principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#formacao">Formação</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <!-- Botão de tema: o JS alterna data-theme; o CSS mostra o ícone correto -->
+      <button class="btn-icone" id="btn-tema" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+        <svg class="icone-lua" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="icone-sol" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+
+      <!-- Hambúrguer: três barras animadas por CSS; aria-expanded controlado pelo JS -->
+      <button class="btn-icone hamburguer" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== 01 // SOBRE ===== -->
+    <section class="secao" id="sobre" aria-labelledby="t-sobre">
+      <div class="container">
+        <p class="rotulo" id="t-sobre">01 // SOBRE</p>
+        <div class="grade-sobre">
+          <div class="sobre__texto">
+            <h1>Da bancada de eletrônica e da sala de aula de Física à engenharia de software full-stack.</h1>
+            <p>Sou físico formado pela UnB, técnico em eletrônica, professor de Física e Robótica/Maker na Escola Salesiana São Domingos Sávio e Coordenador Pedagógico e Desenvolvedor na Edukhan. Construo sistemas web completos, automações em Python e interfaces interativas que resolvem problemas reais na educação e no cotidiano — unindo rigor analítico, arquitetura limpa e prototipagem prática.</p>
+            <dl class="ficha">
+              <div><dt>Nome</dt><dd>Antônio Tobias Gregório Teles (Tobias Teles)</dd></div>
+              <div><dt>Local</dt><dd>Taguatinga, Brasília - DF</dd></div>
+              <div><dt>Coord.</dt><dd>15°50'S 48°03'W</dd></div>
+            </dl>
+            <h2 class="sub">Fora do terminal</h2>
+            <p>Quando não estou codando ou montando aulas práticas, estou prototipando circuitos com Arduino, fazendo marcenaria e projetos DIY em casa, assando carne na brasa, acompanhando animes como <em>Dr. Stone</em> e <em>Solo Leveling</em>, ou revisando clássicos de nu-metal e rock nacional.</p>
+          </div>
+
+          <!-- Ilustração vetorial autoral inline (sem arquivos externos = zero imagens quebradas):
+               diagrama de lente gravitacional (fonte, lente, raios curvados, imagens aparentes)
+               com um trecho de circuito (resistor) na base. Cores vêm das variáveis CSS. -->
+          <figure class="diagrama">
+            <svg viewBox="0 0 480 330" role="img" aria-labelledby="svg-t svg-d" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <title id="svg-t">Diagrama de lente gravitacional</title>
+              <desc id="svg-d">Raios de uma fonte à esquerda se curvam ao passar por uma massa central e chegam ao observador à direita, que enxerga duas imagens aparentes. Abaixo, um circuito com um resistor.</desc>
+              <g class="svg-grade" stroke-width="1"><path d="M0 80H480M0 160H480M0 240H480M120 0V270M240 0V270M360 0V270"/></g>
+              <path class="svg-eixo" d="M40 160H440" stroke-dasharray="2 6"/>
+              <path class="svg-raio" d="M40 160 240 84 440 160M40 160 240 236 440 160"/>
+              <path class="svg-aparente" d="M440 160 100 31M440 160 100 289" stroke-dasharray="5 5"/>
+              <circle class="svg-fonte" cx="40" cy="160" r="7"/>
+              <circle cx="240" cy="160" r="34"/><circle cx="240" cy="160" r="22"/><circle class="svg-lente" cx="240" cy="160" r="9"/>
+              <circle class="svg-aparente" cx="130" cy="42" r="5" stroke-dasharray="2 2"/><circle class="svg-aparente" cx="130" cy="278" r="5" stroke-dasharray="2 2"/>
+              <path d="M440 148v24M440 160h14M454 152v16"/>
+              <path class="svg-circuito" d="M40 312H120l8-10 10 20 10-20 10 20 10-20 8 10H440"/>
+              <g class="svg-texto" fill="currentColor" stroke="none">
+                <text x="26" y="188">FONTE</text><text x="206" y="214">LENTE (M)</text>
+                <text x="404" y="196">OBS.</text><text x="140" y="28">IMG A</text><text x="140" y="300">IMG B</text>
+                <text x="40" y="332" dx="0">R = 220 Ω</text>
+              </g>
+            </svg>
+            <figcaption>Fig. 1 — deflexão de raios por uma massa e um resistor no mesmo traço.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 // FORMAÇÃO ===== -->
+    <section class="secao" id="formacao" aria-labelledby="t-formacao">
+      <div class="container">
+        <p class="rotulo" id="t-formacao">02 // FORMAÇÃO</p>
+        <h2>Formação acadêmica</h2>
+        <!-- Linha do tempo = sequência real, por isso lista ordenada (ol) -->
+        <ol class="linha-tempo">
+          <li><span class="data">2025 – Atual</span><div><strong>Tecnologia em Análise e Desenvolvimento de Sistemas (ADS)</strong><span>Centro Universitário Internacional UNINTER</span></div></li>
+          <li><span class="data">2026</span><div><strong>Segunda Licenciatura em Matemática</strong><span>Faculdade IBRA de Minas Gerais</span></div></li>
+          <li><span class="data">2017 – 2022</span><div><strong>Licenciatura em Física</strong><span>Universidade de Brasília (UnB)</span></div></li>
+          <li><span class="data">2014 – 2016</span><div><strong>Técnico em Eletrônica</strong><span>Universidade Paulista (UNIP)</span></div></li>
+        </ol>
+
+        <div class="duas-colunas">
+          <div>
+            <h3 class="sub">Idiomas</h3>
+            <ul class="lista-simples">
+              <li><strong>Português:</strong> nativo.</li>
+              <li><strong>Inglês:</strong> leitura técnica avançada (documentações, artigos científicos e arquitetura de software) e comunicação intermediária.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Stack e ferramentas</h3>
+            <ul class="tags">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>Next.js</li><li>React</li>
+              <li>Python (automação e extração de dados)</li><li>SQL (PostgreSQL/Neon)</li><li>Git/GitHub</li><li>C++/Arduino</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 // PORTFÓLIO ===== -->
+    <section class="secao" id="portfolio" aria-labelledby="t-portfolio">
+      <div class="container">
+        <p class="rotulo" id="t-portfolio">03 // PORTFÓLIO</p>
+        <h2>Projetos</h2>
+
+        <!-- Filtros: data-filtro casa com data-categoria dos cartões; aria-pressed indica o ativo -->
+        <div class="filtros" role="group" aria-label="Filtrar projetos por categoria">
+          <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">[TODOS]</button>
+          <button class="filtro" type="button" data-filtro="full-stack" aria-pressed="false">[FULL-STACK]</button>
+          <button class="filtro" type="button" data-filtro="edtech" aria-pressed="false">[EDTECH]</button>
+          <button class="filtro" type="button" data-filtro="game-dev" aria-pressed="false">[GAME DEV]</button>
+        </div>
+        <p class="meta" id="contador" aria-live="polite">Exibindo 4 de 4 projetos</p>
+
+        <div class="grade-projetos">
+          <article class="projeto" data-categoria="full-stack">
+            <p class="meta">P.01 · FULL-STACK</p>
+            <h3>tobiasteles.dev — Terminal Portfolio</h3>
+            <p>Portfólio pessoal interativo com estética de linha de comando e simulação física de lente gravitacional renderizada em tempo real via WebGL e GLSL shaders.</p>
+            <ul class="tags"><li>TypeScript</li><li>WebGL / GLSL</li><li>UI Interativa</li></ul>
+            <a class="link-projeto" href="https://tobiasteles.dev" target="_blank" rel="noopener noreferrer">Abrir tobiasteles.dev ↗</a>
+          </article>
+          <article class="projeto" data-categoria="edtech">
+            <p class="meta">P.02 · EDTECH</p>
+            <h3>AprovaSync</h3>
+            <p>Plataforma SaaS de planejamento adaptativo de estudos para vestibulares, PAS/UnB e ENEM, calculando revisões e distribuição de carga horária por desempenho.</p>
+            <ul class="tags"><li>Full-Stack</li><li>Algoritmos</li><li>PostgreSQL</li></ul>
+            <a class="link-projeto" href="https://github.com/tobiasteles" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+          </article>
+          <article class="projeto" data-categoria="game-dev">
+            <p class="meta">P.03 · GAME DEV</p>
+            <h3>Miravita RPG</h3>
+            <p>MMORPG 16-bit executado diretamente no navegador, onde classes de personagens e progressão de itens seguem propriedades reais da Tabela Periódica.</p>
+            <ul class="tags"><li>Game Loop</li><li>Pixel Art 16-bit</li><li>TypeScript</li></ul>
+            <a class="link-projeto" href="https://github.com/tobiasteles" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+          </article>
+          <article class="projeto" data-categoria="edtech">
+            <p class="meta">P.04 · EDTECH</p>
+            <h3>Ecossistema Web Edukhan</h3>
+            <p>Arquitetura e desenvolvimento das plataformas internas da ONG Edukhan, incluindo portal de avaliações online, sistema de gamificação e site institucional de campanha.</p>
+            <ul class="tags"><li>Arquitetura Web</li><li>Automação</li><li>Impacto Social</li></ul>
+            <a class="link-projeto" href="https://reforma.edukhan.ong.br" target="_blank" rel="noopener noreferrer">Abrir site da campanha ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 // CONTATO ===== -->
+    <section class="secao" id="contato" aria-labelledby="t-contato">
+      <div class="container">
+        <p class="rotulo" id="t-contato">04 // CONTATO</p>
+        <h2>Vamos conversar</h2>
+        <div class="duas-colunas contato">
+          <div>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>Brasília - DF</dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/tobiasteles" target="_blank" rel="noopener noreferrer">github.com/tobiasteles</a></dd></div>
+              <div><dt>E-mail</dt><dd id="email-texto">tobias.teles@gmail.com</dd></div>
+            </dl>
+            <button class="botao" id="btn-copiar" type="button">Copiar e-mail</button>
+            <!-- Região aria-live: leitores de tela anunciam o feedback da cópia -->
+            <span class="meta" id="copiar-status" role="status"></span>
+          </div>
+
+          <!-- novalidate: desliga a validação nativa; quem valida é o JavaScript -->
+          <form id="form-contato" novalidate>
+            <div class="campo">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome" aria-invalid="false">
+              <p class="erro" id="erro-nome"></p>
+            </div>
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erro-email" aria-invalid="false">
+              <p class="erro" id="erro-email"></p>
+            </div>
+            <div class="campo">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="5" aria-describedby="erro-mensagem" aria-invalid="false"></textarea>
+              <p class="erro" id="erro-mensagem"></p>
+            </div>
+            <button class="botao botao--cheio" type="submit">Enviar mensagem</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span class="meta">© 2026 Antônio Tobias Gregório Teles</span>
+      <span class="meta">UNINTER · Fundamentos da Programação Web · 15°50'S 48°03'W</span>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ACESSÍVEL: role=dialog + aria-modal; fecha por botão, overlay ou Esc ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" tabindex="-1">
+      <p class="meta">STATUS 200 · OK</p>
+      <h2 id="modal-titulo">Mensagem enviada com sucesso!</h2>
+      <dl class="ficha" id="modal-resumo"></dl>
+      <button class="botao" id="modal-fechar" type="button">Fechar</button>
+    </div>
+  </div>
+</body>
+</html>

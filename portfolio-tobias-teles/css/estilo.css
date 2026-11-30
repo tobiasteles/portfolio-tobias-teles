@@ -1,0 +1,194 @@
+/* ==========================================================================
+   estilo.css — Editorial Técnico & Laboratório de Física/Engenharia
+   Arquitetura: 1) tokens  2) base  3) layout  4) componentes  5) responsivo
+   Decisão: todas as cores vivem em variáveis CSS. O JavaScript só troca o
+   atributo data-theme no <html>; nenhuma cor é alterada via JS.
+   Sem box-shadow: a hierarquia vem de linhas de 1px (estética de caderno).
+   ========================================================================== */
+
+/* 1) TOKENS ---------------------------------------------------------------- */
+:root {
+  --fundo: #F5F3EE; --superficie: #EBE7DF; --texto: #181A18; --texto-2: #4A4F4A;
+  --borda: #CFC9BC; --destaque: #3D523A; --acento: #B85D3B; --erro: #A8321F;
+  --vidro: rgba(245, 243, 238, .86);
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, sans-serif;
+  --mono: 'Courier New', Courier, monospace;
+  --cab: 3.5rem; /* altura do cabeçalho, reutilizada no scroll-margin */
+}
+:root[data-theme="dark"] {
+  --fundo: #111312; --superficie: #191C1A; --texto: #EAE8E1; --texto-2: #9CA39A;
+  --borda: #2C312D; --destaque: #8FB388; --acento: #D97B54; --erro: #E5786B;
+  --vidro: rgba(17, 19, 18, .86);
+}
+
+/* 2) BASE ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 1rem/1.65 var(--sans);
+  transition: background .25s, color .25s;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0 0 1rem; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+p { margin: 0 0 1rem; max-width: 64ch; }
+a { color: var(--destaque); text-underline-offset: 3px; }
+em { font-family: var(--serif); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.pular { position: absolute; left: -999px; background: var(--destaque); color: var(--fundo); padding: .5rem 1rem; z-index: 100; }
+.pular:focus { left: .5rem; top: .5rem; }
+
+/* Tipografia monoespaçada: metadados, datas, tags e coordenadas */
+.rotulo, .meta, .data, .tags li, .filtro, .ficha dt, figcaption, .link-projeto, .botao, .erro, label {
+  font-family: var(--mono);
+}
+.meta { font-size: .8rem; color: var(--texto-2); margin: 0; }
+
+/* 3) LAYOUT ---------------------------------------------------------------- */
+.container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.secao { padding: 4.5rem 0; border-top: 1px solid var(--borda); scroll-margin-top: var(--cab); }
+#sobre { border-top: 0; }
+.rotulo {
+  display: inline-block; margin: 0 0 1.5rem; padding: .15rem .6rem;
+  border: 1px solid var(--acento); color: var(--acento); font-size: .85rem; letter-spacing: .06em;
+}
+/* Grid assimétrico 7/5 (colunas 12): texto largo, diagrama estreito */
+.grade-sobre { display: grid; gap: 2.5rem; grid-template-columns: repeat(12, 1fr); }
+.sobre__texto { grid-column: span 7; }
+.diagrama { grid-column: span 5; margin: 0; border: 1px solid var(--borda); background: var(--superficie); padding: 1rem; align-self: start; }
+.duas-colunas { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
+.contato { margin-top: 1.5rem; }
+.sub { font-family: var(--mono); font-size: .9rem; margin: 2rem 0 .75rem; color: var(--destaque); }
+
+/* 4) COMPONENTES ----------------------------------------------------------- */
+
+/* Cabeçalho fixo com desfoque do fundo */
+.cabecalho {
+  position: sticky; top: 0; z-index: 50; height: var(--cab);
+  background: var(--vidro); border-bottom: 1px solid var(--borda);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.cabecalho__interno { display: flex; align-items: center; height: 100%; gap: .5rem; }
+.monograma { font: 700 1rem var(--mono); color: var(--texto); text-decoration: none; margin-right: auto; }
+.menu a {
+  font: .85rem var(--mono); color: var(--texto-2); text-decoration: none;
+  padding: .4rem .75rem; border-bottom: 1px solid transparent;
+}
+.menu a:hover { color: var(--texto); }
+.menu a.ativo { color: var(--destaque); border-bottom-color: var(--acento); } /* classe aplicada pelo scroll spy */
+
+.btn-icone {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; cursor: pointer;
+  background: transparent; color: var(--texto); border: 1px solid var(--borda);
+}
+.btn-icone:hover { border-color: var(--destaque); }
+.icone-sol { display: none; }
+[data-theme="dark"] .icone-sol { display: block; }
+[data-theme="dark"] .icone-lua { display: none; }
+
+/* Hambúrguer: 3 barras que viram "X" quando aria-expanded="true" */
+.hamburguer { display: none; gap: 4px; align-content: center; }
+.hamburguer span { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .25s, opacity .2s; }
+.hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.hamburguer[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+/* Ficha técnica (pares rótulo/valor) */
+.ficha { margin: 1.5rem 0; border-top: 1px solid var(--borda); }
+.ficha div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--borda); }
+.ficha dt { font-size: .8rem; color: var(--texto-2); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Diagrama SVG (usa as variáveis, então muda junto com o tema) */
+.diagrama svg { width: 100%; height: auto; display: block; color: var(--texto); }
+.svg-grade { stroke: var(--borda); }
+.svg-raio, .svg-circuito { stroke: var(--destaque); }
+.svg-aparente, .svg-eixo { stroke: var(--acento); }
+.svg-fonte, .svg-lente { fill: var(--acento); stroke: none; }
+.svg-texto { font: 10px var(--mono); fill: var(--texto-2); }
+figcaption { font-size: .75rem; color: var(--texto-2); margin-top: .75rem; }
+
+/* Linha do tempo acadêmica: tabela técnica com datas em mono */
+.linha-tempo { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
+.linha-tempo li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--borda); }
+.data { color: var(--acento); font-size: .9rem; }
+.linha-tempo strong { display: block; font: 1.1rem var(--serif); }
+.linha-tempo span:not(.data) { color: var(--texto-2); font-size: .92rem; }
+.lista-simples { margin: 0; padding-left: 1.1rem; }
+.lista-simples li { margin-bottom: .5rem; }
+
+/* Badges com borda seca */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1rem; }
+.tags li { font-size: .78rem; padding: .15rem .55rem; border: 1px solid var(--borda); color: var(--texto-2); }
+
+/* Filtros do portfólio */
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .5rem; }
+.filtro { cursor: pointer; font-size: .85rem; padding: .35rem .8rem; background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+.filtro:hover { border-color: var(--destaque); }
+.filtro[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--fundo); }
+
+/* Grid editorial assimétrico 7/5 · 5/7 (12 colunas); "dense" preenche lacunas ao filtrar */
+.grade-projetos { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 1.25rem; margin-top: 1.5rem; }
+.projeto { grid-column: span 6; padding: 1.5rem; border: 1px solid var(--borda); background: var(--superficie); transition: opacity .25s, transform .25s, border-color .2s; }
+.projeto:nth-child(4n+1), .projeto:nth-child(4n) { grid-column: span 7; }
+.projeto:nth-child(4n+2), .projeto:nth-child(4n+3) { grid-column: span 5; }
+.projeto:hover { border-color: var(--destaque); }
+.projeto[hidden] { display: none; }            /* garante que [hidden] vença o display do grid */
+.projeto.saindo { opacity: 0; transform: scale(.96); } /* estado de transição aplicado pelo filtro JS */
+.projeto h3 { margin: .5rem 0 .75rem; font-size: 1.35rem; }
+.link-projeto { font-size: .85rem; color: var(--acento); }
+
+/* Botões */
+.botao {
+  cursor: pointer; font-size: .85rem; padding: .6rem 1.1rem; margin-right: .75rem;
+  background: transparent; color: var(--texto); border: 1px solid var(--texto);
+}
+.botao:hover, .botao--cheio { background: var(--destaque); border-color: var(--destaque); color: var(--fundo); }
+.botao--cheio:hover { background: var(--acento); border-color: var(--acento); }
+.botao.copiado { background: var(--destaque); border-color: var(--destaque); color: var(--fundo); }
+
+/* Formulário e estados de validação */
+.campo { margin-bottom: 1.1rem; }
+label { display: block; font-size: .8rem; color: var(--texto-2); margin-bottom: .3rem; }
+input, textarea {
+  width: 100%; font: 1rem var(--sans); color: var(--texto); background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 0; padding: .65rem .75rem;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { border-color: var(--destaque); }
+[aria-invalid="true"] { border-color: var(--erro); border-left-width: 4px; } /* alerta visual do campo inválido */
+.erro { color: var(--erro); font-size: .78rem; margin: .3rem 0 0; min-height: 1.1em; }
+
+/* Modal: overlay + caixa. O atributo hidden controla a exibição */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.25rem; background: rgba(17, 19, 18, .72); }
+.modal[hidden] { display: none; }
+.modal__caixa { width: min(30rem, 100%); background: var(--fundo); border: 1px solid var(--destaque); padding: 1.75rem; animation: entrar .25s ease-out; }
+.modal__caixa:focus { outline: none; }
+.modal__caixa h2 { color: var(--destaque); margin-top: .5rem; }
+body.modal-aberto { overflow: hidden; }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.rodape { border-top: 1px solid var(--borda); padding: 1.5rem 0; }
+.rodape .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+
+/* 5) RESPONSIVO ------------------------------------------------------------ */
+@media (max-width: 820px) {
+  .grade-sobre, .duas-colunas { grid-template-columns: 1fr; }
+  .sobre__texto, .diagrama { grid-column: auto; }
+  .grade-projetos { grid-template-columns: 1fr; }
+  .projeto, .projeto:nth-child(n) { grid-column: auto; }
+  .linha-tempo li { grid-template-columns: 1fr; gap: .25rem; }
+  .hamburguer { display: grid; }
+  /* Menu mobile: painel abaixo do cabeçalho, aberto pela classe .aberto */
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--fundo); border-bottom: 1px solid var(--borda); padding: .5rem 1.25rem 1rem; }
+  .menu.aberto { display: flex; }
+  .menu a { padding: .75rem 0; border-bottom: 1px solid var(--borda); }
+}
+
+/* Respeita usuários que pedem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
